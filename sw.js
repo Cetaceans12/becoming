@@ -1,7 +1,7 @@
 /* 「成为」PWA Service Worker
- * 更新应用时：把下面的 VERSION 加一位（如 becoming-v1.9.1），
+ * 更新应用时：把下面的 VERSION 加一位（如 becoming-v2.2.1），
  * 手机上的 APP 下次打开时会自动发现并更新。 */
-const VERSION = "becoming-v2.1.0";
+const VERSION = "becoming-v2.2.1";
 
 const SHELL = [
   "./",
