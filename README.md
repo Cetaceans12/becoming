@@ -5,7 +5,7 @@
 一个本地优先、温和低刺激的时间管理小应用：**按「这件事主要调用大脑的哪种能力」来分组**，用专注计时记录投入，每一次完成都像种下一株植物，让每个想成为的身份，都有一小步一小步的进展。
 
 <p>
-  <a href="https://shuting084-pixel.github.io/becoming/">🌐 在线体验</a>
+  <a href="https://cetaceans12.github.io/becoming/">🌐 在线体验</a>
   ·
   <a href="./手机版安装与更新指南.md">📱 手机安装与更新指南</a>
 </p>
@@ -109,7 +109,7 @@
 
 打开在线地址，在浏览器里「添加到主屏幕」即可像 APP 一样使用：
 
-**https://shuting084-pixel.github.io/becoming/**
+**https://cetaceans12.github.io/becoming/**
 
 详细安装、离线缓存和更新方式见 [手机版安装与更新指南](./手机版安装与更新指南.md)。
 
