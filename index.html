@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>成为 · 时间组专注</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌱%3C/text%3E%3C/svg%3E">
-<meta name="description" content="把今天放进一个时间组。温和的低频番茄钟、时间组与小任务、宽松的完成记录。">
+<meta name="description" content="把今天放进一个时间组。温和的低频专注计时、时间组与小任务、宽松的成长记录。">
 <meta name="theme-color" content="#7f9c88">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -50,11 +50,11 @@
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html,body{height:100%;overscroll-behavior-y:none}
   body{
-    font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+    font-family:"Songti SC","STSong","SimSun","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","KaiTi","STKaiti","Kaiti SC",serif;
     background:var(--bg); color:var(--ink); min-height:100vh; line-height:1.5;
   }
   button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;touch-action:manipulation}
-  input,select{font-family:inherit;font-size:16px;color:var(--ink)}
+  input,select,textarea{font-family:inherit;font-size:16px;color:var(--ink)}
   button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
   /* ---------- 顶栏 ---------- */
@@ -62,7 +62,11 @@
   .header-inner{max-width:860px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:10px}
   .logo{font-size:19px;font-weight:700;display:flex;align-items:center;gap:7px;user-select:none;white-space:nowrap}
   .logo .logo-icon{font-size:21px;filter:saturate(.55)}
-  .logo-sub{font-size:10.5px;color:var(--ink-3);font-weight:500;letter-spacing:1.4px;margin-left:2px;text-transform:uppercase}
+  .logo-sub{
+    font-family:"Snell Roundhand","Monotype Corsiva","Apple Chancery","Segoe Script","Lucida Handwriting","Brush Script MT","Great Vibes","Dancing Script","URW Chancery L",cursive;
+    font-size:17px;color:var(--ink-3);font-weight:400;letter-spacing:.3px;margin-left:3px;
+    text-transform:none;line-height:1;
+  }
   nav{margin-left:auto;display:flex;gap:5px;align-items:center}
   .nav-btn{padding:8px 13px;border-radius:999px;font-size:13.5px;color:var(--ink-2);transition:.15s;white-space:nowrap}
   .nav-btn:hover{background:var(--accent-light);color:var(--accent-dark)}
@@ -97,19 +101,26 @@
   .gentle-today strong{display:block;font-size:15px;font-weight:650;line-height:1.45}
   .gentle-today small{display:block;color:var(--ink-2);font-size:12.5px;margin-top:3px;line-height:1.55}
 
-  .section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
   .section-head h2{font-size:15px;font-weight:700;color:var(--ink-2);letter-spacing:.5px}
+  .section-actions{display:flex;gap:8px;align-items:center;margin-left:auto;flex-wrap:wrap}
   .ghost-btn{
     min-height:44px;padding:0 15px;border-radius:999px;background:var(--chip-bg);
     color:var(--ink-2);font-size:13px;font-weight:600;transition:.15s;white-space:nowrap;
   }
   .ghost-btn:hover{background:var(--accent-light);color:var(--accent-dark)}
-  .group-strip{display:flex;gap:11px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x proximity;scrollbar-width:none}
+  .assist-btn{
+    min-height:44px;padding:0 15px;border-radius:999px;background:var(--accent-light);
+    color:var(--accent-dark);font-size:13px;font-weight:650;border:1px solid var(--accent);
+    transition:.15s;white-space:nowrap;
+  }
+  .assist-btn:hover{background:var(--accent);color:#fff}
+  .group-strip{display:flex;gap:11px;flex-wrap:wrap;padding:4px 2px 10px}
   .group-strip::-webkit-scrollbar{display:none}
   .group-chip{
-    flex:0 0 auto;min-width:114px;min-height:88px;padding:13px 15px;border-radius:18px;
+    flex:1 1 128px;min-width:128px;min-height:100px;padding:13px 15px;border-radius:18px;
     background:var(--card);border:2px solid var(--line);box-shadow:var(--shadow);
-    text-align:left;scroll-snap-align:start;transition:.16s;
+    text-align:left;transition:.16s;
   }
   .group-chip:hover{transform:translateY(-2px)}
   .group-chip.sel{border-color:var(--group);background:var(--group-soft);box-shadow:0 4px 14px var(--group-soft)}
@@ -117,7 +128,10 @@
   .group-chip .dot{width:12px;height:12px;border-radius:50%;background:var(--group);display:inline-block;flex:none}
   .group-chip-dur{font-size:11.5px;color:var(--ink-3)}
   .group-chip-name{display:block;margin-top:14px;font-size:15.5px;font-weight:700;color:var(--ink);word-break:break-all}
+  .group-chip-ability{display:block;margin-top:4px;font-size:11px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:132px}
   .group-chip.sel .group-chip-name{color:var(--accent-dark)}
+  .group-chip.sel .group-chip-ability{color:var(--accent-dark);opacity:.8}
+  .ability-reminder{margin:-2px 2px 10px;font-size:12.5px;color:var(--ink-2);line-height:1.65}
 
   .group-panel{
     background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:20px;
@@ -134,6 +148,7 @@
     display:inline-flex;align-items:center;min-height:28px;padding:3px 11px;border-radius:999px;
     background:var(--group-soft);color:var(--ink-2);font-size:12px;font-weight:500;
   }
+  .pill.ability{background:var(--accent-light);color:var(--accent-dark);font-weight:650}
   .group-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
   .soft-btn{
     min-height:44px;padding:0 14px;border-radius:999px;background:var(--chip-bg);
@@ -141,6 +156,19 @@
   }
   .soft-btn:hover{background:var(--accent-light);color:var(--accent-dark)}
   .soft-btn.warn:hover{background:var(--danger-bg);color:#9b6b5d}
+  .ability-guide{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:0 16px;margin-top:16px}
+  .ability-guide summary{list-style:none;cursor:pointer;padding:14px 0;font-size:14px;font-weight:650;color:var(--ink-2);line-height:1.55;display:flex;align-items:center;gap:9px}
+  .ability-guide summary::-webkit-details-marker{display:none}
+  .ability-guide summary::before{content:"＋";width:22px;height:22px;border-radius:50%;background:var(--accent-light);color:var(--accent-dark);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none}
+  .ability-guide[open] summary::before{content:"－"}
+  .guide-body{padding:0 0 14px;font-size:13px;color:var(--ink-2);line-height:1.75}
+  .guide-body ol{padding-left:20px;margin:8px 0}
+  .guide-body li{margin-bottom:5px}
+  .guide-body strong{color:var(--ink);font-weight:650}
+  .guide-lead{margin-bottom:6px}
+  .ability-suggest{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:var(--ink-3);align-items:center}
+  .ability-suggest span{background:var(--chip-bg);border-radius:999px;padding:2px 9px}
+  .ability-suggest .label{background:none;padding:0;margin-right:2px}
 
   .task-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:22px 2px 10px}
   .task-head h3{font-size:15px;font-weight:700;color:var(--ink-2)}
@@ -164,6 +192,20 @@
   .task-title{font-size:16px;font-weight:600;line-height:1.45;word-break:break-word}
   .task-row.done .task-title{text-decoration:line-through;color:var(--ink-3)}
   .task-meta{font-size:12.5px;color:var(--ink-3);margin-top:3px;line-height:1.45}
+  .task-progress{display:flex;align-items:center;gap:8px;margin-top:6px}
+  .progress-title{font-size:11.5px;color:var(--ink-3);flex:none;white-space:nowrap}
+  .progress-range{flex:1;min-width:60px;height:22px;accent-color:var(--accent);cursor:pointer}
+  .archive-box{margin-top:14px;border:1px solid var(--line);border-radius:16px;background:var(--input-bg);padding:0 12px}
+  .archive-box summary{list-style:none;cursor:pointer;padding:12px 0;font-size:13.5px;font-weight:650;color:var(--ink-2);display:flex;align-items:center;gap:8px}
+  .archive-box summary::-webkit-details-marker{display:none}
+  .archive-box summary::before{content:"▸";font-size:11px;color:var(--ink-3)}
+  .archive-box[open] summary::before{content:"▾"}
+  .archive-list{display:flex;flex-direction:column;gap:8px;padding-bottom:12px}
+  .archive-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+  .archive-info{flex:1;min-width:100px}
+  .archive-title{font-size:14px;font-weight:600;color:var(--ink-2);text-decoration:line-through;line-height:1.5;word-break:break-word}
+  .archive-meta{font-size:11.5px;color:var(--ink-3);margin-top:2px;line-height:1.5}
+  .archive-row .soft-btn{min-height:36px;padding:0 12px;font-size:12px}
   .task-start{flex:none;font-size:12.5px;font-weight:600;color:var(--accent-dark);padding:0 8px;white-space:nowrap}
   .icon-mini{
     width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;
@@ -264,6 +306,10 @@
   .ring-time{font-size:clamp(48px,14vw,62px);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:1px;color:var(--ink)}
   .ring-state{font-size:13.5px;color:var(--ink-2);letter-spacing:1px}
   .timer-note{margin-top:14px;color:var(--ink-2);font-size:14px;line-height:1.65;min-height:24px}
+  .timer-progress{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--input-bg);border:1px solid var(--line);text-align:left}
+  .timer-progress-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--ink-2);font-weight:600}
+  .timer-progress .progress-range{width:100%;margin-top:8px}
+  .timer-progress .field-hint{margin-top:4px}
   .timer-controls{margin-top:18px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
   .t-btn{
     min-height:52px;min-width:124px;padding:0 26px;border-radius:999px;font-size:16px;font-weight:600;
@@ -273,6 +319,8 @@
   .t-btn.primary:hover{background:var(--accent-dark)}
   .t-btn.secondary{background:var(--chip-bg);color:var(--ink-2);border:1px solid var(--line)}
   .t-btn.secondary:hover{background:var(--accent-light);color:var(--accent-dark)}
+  .t-btn.end-btn{background:var(--accent-light);color:var(--accent-dark);border:1px solid var(--accent)}
+  .t-btn.end-btn:hover{background:var(--accent);color:#fff}
   .timer-gentle{margin-top:16px;font-size:12.5px;color:var(--ink-3);line-height:1.6}
 
   /* ---------- 弹窗 ---------- */
@@ -292,12 +340,50 @@
   }
   .field{margin-bottom:16px}
   .field label{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:7px}
-  .field input[type=text],.field input[type=number],.field select{
+  .field input[type=text],.field input[type=number],.field input[type=password],.field select{
     width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;outline:none;
     transition:.15s;background:var(--input-bg);font-size:16px;color:var(--ink);
   }
+  .field textarea{
+    width:100%;min-height:150px;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;
+    outline:none;transition:.15s;background:var(--input-bg);font-size:16px;color:var(--ink);
+    line-height:1.7;resize:vertical;
+  }
   .field input:focus,.field select:focus{border-color:var(--accent);background:#fff}
+  .field textarea:focus{border-color:var(--accent);background:#fff}
   .readonly-box{padding:12px 14px;border-radius:12px;background:var(--chip-bg);color:var(--ink-2);font-size:14px}
+  .ability-inline{display:inline-block;margin-left:6px;color:var(--accent-dark);font-size:12.5px;font-weight:600}
+  .field-hint{font-size:12px;color:var(--ink-3);margin-top:6px;line-height:1.6}
+  .ai-status-row{
+    display:flex;align-items:center;gap:10px;justify-content:space-between;
+    padding:11px 12px;border:1px solid var(--line);border-radius:13px;background:var(--input-bg);
+    font-size:13px;color:var(--ink-2);line-height:1.55;
+  }
+  .ai-status-row .soft-btn{flex:none}
+  .preset-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+  .mini-btn{
+    min-height:34px;padding:0 12px;border-radius:999px;background:var(--chip-bg);
+    border:1px solid var(--line);color:var(--ink-2);font-size:12px;transition:.12s;
+  }
+  .mini-btn:hover{background:var(--accent-light);color:var(--accent-dark);border-color:var(--accent)}
+  .ai-error{
+    padding:10px 12px;border-radius:12px;background:var(--danger-bg);color:#7d5a4c;
+    font-size:12.5px;line-height:1.65;margin-bottom:12px;
+  }
+  .ai-status-line{font-size:12.5px;color:var(--ink-3);min-height:18px;text-align:center;margin-bottom:2px}
+  .ai-result-list{display:flex;flex-direction:column;gap:8px;max-height:45vh;overflow-y:auto;margin-bottom:4px}
+  .ai-result-row{
+    display:flex;gap:8px;align-items:flex-start;padding:10px;border:1px solid var(--line);
+    border-radius:13px;background:var(--input-bg);
+  }
+  .ai-check{width:20px;height:20px;margin-top:3px;accent-color:var(--accent);flex:none}
+  .ai-result-main{flex:1;min-width:0}
+  .ai-result-task{font-size:14px;font-weight:600;line-height:1.5;word-break:break-word}
+  .ai-result-reason{font-size:11.5px;color:var(--ink-3);line-height:1.55;margin-top:2px}
+  .ai-group-select{
+    flex:none;max-width:132px;padding:7px 8px;border:1px solid var(--line);border-radius:10px;
+    background:var(--card);font-size:12px;color:var(--ink-2);
+  }
   .color-pick{display:flex;gap:10px;flex-wrap:wrap}
   .color-opt{
     width:40px;height:40px;border-radius:50%;background:var(--swatch);border:3px solid transparent;
@@ -355,6 +441,10 @@
     .stat-cards{grid-template-columns:repeat(2,1fr)}
     .panel{padding:16px 14px}
     .rank-row .track{width:70px}
+    .section-actions{width:100%}
+    .section-actions > button{flex:1}
+    .ai-result-row{flex-wrap:wrap}
+    .ai-group-select{margin-left:28px;max-width:none;flex:1 1 100%}
   }
 </style>
 </head>
@@ -392,12 +482,30 @@
     <div class="group-section">
       <div class="section-head">
         <h2>时间组</h2>
-        <button type="button" class="ghost-btn" onclick="openGroupModal()">＋ 新建时间组</button>
+        <div class="section-actions">
+          <button type="button" class="assist-btn" onclick="openAssistantModal()" title="输入今天的任务，按核心能力帮你放进各个时间组">✨ 帮我理一理</button>
+          <button type="button" class="ghost-btn" onclick="openGroupModal()">＋ 新建时间组</button>
+        </div>
       </div>
+      <p class="ability-reminder">按“这件事主要调用大脑的哪种能力”来分组，而不是按科目或截止时间。</p>
       <div class="group-strip" id="group-strip" role="tablist" aria-label="时间组"></div>
     </div>
 
     <div id="group-panel"></div>
+
+    <details class="ability-guide">
+      <summary>按能力分组：先倒出来 → 看调用什么能力 → 相近的放一起</summary>
+      <div class="guide-body">
+        <p class="guide-lead">核心只有一句：按“这项任务需要调用你大脑的哪种能力”来分组，而不是按任务类型或截止时间。</p>
+        <ol>
+          <li><strong>先全部倒出来：</strong>把今天要干的事都写下来，不筛选、不排优先级。</li>
+          <li><strong>问它调用什么能力：</strong>语言整理、视觉审美、逻辑推理、组织协调、沟通表达……</li>
+          <li><strong>能力相近的放一组：</strong>一组 1–2 个任务也完全可以，不必凑满 3 个。</li>
+        </ol>
+        <p><strong>更进阶一点：</strong>也可以先把一天按精力状态切成大块（比如上班 7 小时适合动脑、下班 3 小时适合休息），再把分好组的时间组放进合适的精力时段。</p>
+        <div class="ability-suggest"><span class="label">常见能力</span><span>语言整理</span><span>视觉审美</span><span>逻辑推理</span><span>组织协调</span><span>沟通表达</span><span>记忆提取</span><span>专注感知</span><span>探索与学习</span></div>
+      </div>
+    </details>
   </section>
 
   <section class="view" id="view-stats">
@@ -439,7 +547,7 @@
   <div class="timer-shell">
     <div class="timer-top">
       <div class="timer-group-chip" id="timer-group-chip"></div>
-      <button type="button" class="timer-close" onclick="closeTimer()">✕ 退出</button>
+      <button type="button" class="timer-close" id="timer-top-finish" onclick="finishTimer()">■ 结束并记录</button>
     </div>
     <div class="timer-task-name" id="timer-task-name"></div>
     <div class="ring-wrap">
@@ -453,6 +561,11 @@
       </div>
     </div>
     <div class="timer-note" id="timer-note"></div>
+    <div class="timer-progress" id="timer-progress-box" style="display:none">
+      <div class="timer-progress-head"><span>这件事现在完成到多少了？</span><span class="progress-val" id="timer-progress-val">0%</span></div>
+      <input type="range" class="progress-range" id="timer-progress-range" min="0" max="100" step="5" value="0" oninput="onTimerProgressInput(this)" onchange="onTimerProgressChange(this)" aria-label="更新当前任务的完成进度">
+      <div class="field-hint" id="timer-progress-hint"></div>
+    </div>
     <div class="timer-controls" id="timer-controls"></div>
     <div class="timer-gentle">今天只完成1个也算赢。不追求完美，只完成眼前这一小步。</div>
   </div>
@@ -471,29 +584,58 @@
 const LS_KEY = "becoming-time-groups-v1";
 const LS_TIMER_KEY = "becoming-time-groups-timer-v1";
 const LS_THEME = "pomodoro-identity-theme";
+const LS_SEED_EXPLORE = "becoming-time-groups-seed-explore-v1";
+const LS_AI = "becoming-ai-config-v1";
+const AI_PRESETS = {
+  deepseek: { endpoint:"https://api.deepseek.com/chat/completions", model:"deepseek-chat" },
+  openai: { endpoint:"https://api.openai.com/v1/chat/completions", model:"gpt-4o-mini" },
+  qwen: { endpoint:"https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions", model:"qwen-plus" }
+};
 const WEEK = ["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
 const GROUP_COLORS = ["#a9c4a2","#e6bfa4","#b5c4dc","#d7b8d2","#e7d3a2","#a6cbce","#d9b9ac","#b9c9b0","#c7bfd9","#e2c8b8"];
+const ABILITY_SUGGESTIONS = ["语言整理","视觉审美","逻辑推理","组织协调","沟通表达","记忆提取","专注感知","探索与学习","手工创造"];
 const THEMES = {
-  tomato: { name:"番茄红", emoji:"🍅", desc:"暖陶色，像午后的一杯茶", dots:["#bf8574","#f6eae4","#faf6f1"] },
+  tomato: { name:"暖陶奶茶", emoji:"🧋", desc:"像一杯烤奶茶，温温的、很松弛", dots:["#bf8574","#f6eae4","#faf6f1"] },
   lily:   { name:"莫奈睡莲", emoji:"🪷", desc:"柔和的莲叶绿，安静生长", dots:["#7f9c88","#eaf2ec","#f5f7f1"] },
   lake:   { name:"雪山湖水", emoji:"🏔️", desc:"淡湖蓝，清清澈澈", dots:["#7e9fbd","#eaf1f7","#f4f7fa"] }
 };
 
+function defaultExploreGroup(){
+  return { id:"group-explore", name:"探索组", color:"#d7b8d2", description:"先动手，边做边学", defaultDuration:30, ability:"探索与学习" };
+}
+function defaultTask(id, groupId, title, keepMode){
+  return {
+    id, groupId, title,
+    done:false,
+    completedPomodoros:0,
+    keepMode: keepMode === "archive" ? "archive" : "longterm",
+    progress:0,
+    archived:false
+  };
+}
+function defaultExploreTasks(){
+  return [
+    defaultTask("task-ai", "group-explore", "探索 AI"),
+    defaultTask("task-new-skill", "group-explore", "学习新技能")
+  ];
+}
 function makeDefaultState(){
   return {
     timeGroups: [
-      { id:"group-pass", name:"通关组", color:"#a9c4a2", description:"只做一小步，不求完美", defaultDuration:25 },
-      { id:"group-create", name:"创作组", color:"#e6bfa4", description:"先写垃圾，再做冰山", defaultDuration:35 },
-      { id:"group-settle", name:"沉淀组", color:"#b5c4dc", description:"不计成果，只感受手", defaultDuration:30 }
+      { id:"group-pass", name:"通关组", color:"#a9c4a2", description:"只做一小步，不求完美", defaultDuration:25, ability:"逻辑与记忆" },
+      { id:"group-create", name:"创作组", color:"#e6bfa4", description:"先写垃圾，再做冰山", defaultDuration:35, ability:"表达与审美" },
+      { id:"group-settle", name:"沉淀组", color:"#b5c4dc", description:"不计成果，只感受手", defaultDuration:30, ability:"专注与感知" },
+      defaultExploreGroup()
     ],
     tasks: [
-      { id:"task-exam", groupId:"group-pass", title:"考编", done:false, completedPomodoros:0 },
-      { id:"task-license", groupId:"group-pass", title:"驾照", done:false, completedPomodoros:0 },
-      { id:"task-english", groupId:"group-pass", title:"英语", done:false, completedPomodoros:0 },
-      { id:"task-writing", groupId:"group-create", title:"写作", done:false, completedPomodoros:0 },
-      { id:"task-sewing", groupId:"group-create", title:"缝纫/手工", done:false, completedPomodoros:0 },
-      { id:"task-reading", groupId:"group-settle", title:"阅读", done:false, completedPomodoros:0 },
-      { id:"task-calligraphy", groupId:"group-settle", title:"练字", done:false, completedPomodoros:0 }
+      defaultTask("task-exam", "group-pass", "考编"),
+      defaultTask("task-license", "group-pass", "驾照"),
+      defaultTask("task-english", "group-pass", "英语"),
+      defaultTask("task-writing", "group-create", "写作"),
+      defaultTask("task-sewing", "group-create", "缝纫/手工"),
+      defaultTask("task-reading", "group-settle", "阅读"),
+      defaultTask("task-calligraphy", "group-settle", "练字"),
+      ...defaultExploreTasks()
     ],
     currentGroupId: "group-pass",
     currentTaskId: null,
@@ -512,6 +654,14 @@ function normalizeColor(value, fallback){
   if(/^#[0-9a-fA-F]{6}$/.test(c)) return c.toLowerCase();
   return fallback;
 }
+function defaultAbilityFor(g){
+  const id = g && g.id, name = g && g.name;
+  if(id === "group-pass" || name === "通关组") return "逻辑与记忆";
+  if(id === "group-create" || name === "创作组") return "表达与审美";
+  if(id === "group-settle" || name === "沉淀组") return "专注与感知";
+  if(id === "group-explore" || name === "探索组") return "探索与学习";
+  return "";
+}
 function normalizeState(raw){
   if(!raw || !Array.isArray(raw.timeGroups) || !Array.isArray(raw.tasks)) return null;
   const seenG = new Set(), groups = [];
@@ -520,12 +670,14 @@ function normalizeState(raw){
     let id = String(g.id || uid());
     if(seenG.has(id)) id = uid();
     seenG.add(id);
+    const name = String(g.name || "未命名时间组").slice(0, 30);
     groups.push({
       id,
-      name: String(g.name || "未命名时间组").slice(0, 30),
+      name,
       color: normalizeColor(g.color, GROUP_COLORS[i % GROUP_COLORS.length]),
       description: String(g.description || "").slice(0, 80),
-      defaultDuration: clampInt(g.defaultDuration, 1, 180, 25)
+      defaultDuration: clampInt(g.defaultDuration, 1, 180, 25),
+      ability: String(g.ability != null ? g.ability : defaultAbilityFor({ id, name })).slice(0, 30)
     });
   });
   const seenT = new Set(), tasks = [];
@@ -536,12 +688,23 @@ function normalizeState(raw){
     let id = String(t.id || uid());
     if(seenT.has(id)) id = uid();
     seenT.add(id);
+    const keepMode = (t.keepMode === "archive" || t.mode === "archive" || t.mode === "ephemeral") ? "archive" : "longterm";
+    let done = !!t.done;
+    let progress = Number(t.progress);
+    if(!Number.isFinite(progress)) progress = done ? 100 : 0;
+    progress = Math.max(0, Math.min(100, Math.round(progress)));
+    if(progress >= 100) done = true;
+    let archived = !!t.archived || (keepMode === "archive" && done);
+    if(archived) done = true;
     tasks.push({
       id,
       groupId: gid,
       title: String(t.title || t.name || "未命名小任务").slice(0, 60),
-      done: !!t.done,
-      completedPomodoros: Math.max(0, Math.floor(Number(t.completedPomodoros ?? t.pomodoros ?? t.trees ?? 0) || 0))
+      done,
+      completedPomodoros: Math.max(0, Math.floor(Number(t.completedPomodoros ?? t.pomodoros ?? t.trees ?? 0) || 0)),
+      keepMode,
+      progress,
+      archived
     });
   });
   const seenR = new Set(), records = [];
@@ -557,7 +720,8 @@ function normalizeState(raw){
       time: Number.isFinite(time) ? time : Date.now(),
       groupName: String(r.groupName ?? ""),
       taskName: String(r.taskName ?? ""),
-      duration: Math.max(0, Number(r.duration) || 0)
+      duration: Math.max(0, Number(r.duration) || 0),
+      partial: !!r.partial
     });
   });
   const currentGroupId = groups.some(g => g.id === raw.currentGroupId) ? raw.currentGroupId : (groups[0] ? groups[0].id : null);
@@ -586,7 +750,8 @@ function migrateLegacy(raw){
     name: String(g.name || "未命名时间组"),
     color: GROUP_COLORS[i % GROUP_COLORS.length],
     description: "",
-    defaultDuration: 25
+    defaultDuration: 25,
+    ability: ""
   }));
   const gids = new Set(groups.map(g => g.id));
   const pomoByTask = {};
@@ -619,6 +784,18 @@ function loadState(){
 }
 function saveState(){
   try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
+}
+/* 给已在使用旧版本数据的浏览器补上「探索组」，仅执行一次 */
+function ensureExploreGroup(){
+  try{
+    if(localStorage.getItem(LS_SEED_EXPLORE)) return;
+    if(!getGroup("group-explore")){
+      state.timeGroups.push(defaultExploreGroup());
+      state.tasks.push(...defaultExploreTasks());
+      saveState();
+    }
+    localStorage.setItem(LS_SEED_EXPLORE, "1");
+  }catch(e){}
 }
 function normalizeTimer(t){
   if(!t || !t.taskId || !t.groupId) return null;
@@ -683,7 +860,9 @@ function fmtDuration(mins){
 }
 function getGroup(id){ return state.timeGroups.find(g => g.id === id); }
 function getTask(id){ return state.tasks.find(t => t.id === id); }
-function tasksInGroup(groupId){ return state.tasks.filter(t => t.groupId === groupId); }
+function tasksInGroup(groupId, includeArchived){
+  return state.tasks.filter(t => t.groupId === groupId && (includeArchived || !t.archived));
+}
 function currentGroup(){ return getGroup(state.currentGroupId) || state.timeGroups[0] || null; }
 function recordsOnDate(ds){
   return state.completionRecords.filter(r => {
@@ -692,6 +871,7 @@ function recordsOnDate(ds){
   });
 }
 function sumDuration(list){ return list.reduce((a, r) => a + (Number(r.duration) || 0), 0); }
+function fullRounds(list){ return list.filter(r => !r.partial).length; }
 
 let state = loadState();
 let timer = loadTimer();
@@ -703,6 +883,10 @@ let statsMonthOffset = 0;
 let toastHandle = null;
 let audioCtx = null;
 let wakeLock = null;
+let aiConfig = loadAIConfig();
+let assistantDraft = "";
+let assistantState = null;
+let aiReturnTo = "settings";
 
 /* ================= 视图 / 渲染 ================= */
 function showView(name){
@@ -723,7 +907,7 @@ function renderHome(){
     now.getFullYear() + "年" + (now.getMonth() + 1) + "月" + now.getDate() + "日 · " + WEEK[now.getDay()];
 
   const todays = recordsOnDate(todayStr());
-  const count = todays.length;
+  const count = fullRounds(todays);
   const todayMin = sumDuration(todays);
   const headline = count === 0
     ? "今天只完成1个也算赢"
@@ -731,7 +915,9 @@ function renderHome(){
       ? "今天完成1个，算赢 🌼"
       : "今天完成" + count + "个，按自己的节奏走";
   const sub = count === 0
-    ? "慢慢来，今天先做一小步就好。"
+    ? (todayMin > 0
+        ? "今日已专注 " + fmtDuration(todayMin) + " · 慢慢来，先做一小步就好。"
+        : "慢慢来，今天先做一小步就好。")
     : "今日专注 " + fmtDuration(todayMin) + " · 不比较，不催促。";
   document.getElementById("today-headline").textContent = headline;
   document.getElementById("today-sub").textContent = sub;
@@ -751,21 +937,38 @@ function renderGroups(){
     return '<button type="button" class="group-chip' + (sel ? " sel" : "") + '" role="tab" aria-selected="' + sel + '" ' +
       'data-action="select-group" data-id="' + esc(g.id) + '" style="--group:' + g.color + ';--group-soft:' + rgba(g.color, .14) + '">' +
       '<span class="group-chip-top"><span class="dot"></span><span class="group-chip-dur">' + g.defaultDuration + ' 分钟</span></span>' +
-      '<span class="group-chip-name">' + esc(g.name) + '</span></button>';
+      '<span class="group-chip-name">' + esc(g.name) + '</span>' +
+      '<span class="group-chip-ability">' + esc(g.ability || "核心能力待标注") + '</span></button>';
   }).join("");
 }
 
 function taskRowHtml(t, g){
   const selected = t.id === state.currentTaskId;
+  const progress = clampInt(t.progress, 0, 100, 0);
+  const modeLabel = t.keepMode === "archive" ? "完成即归档" : "长期保留";
   return '<div class="task-row' + (t.done ? " done" : "") + (selected ? " selected" : "") + '" ' +
     'data-action="start-task" data-id="' + esc(t.id) + '" role="button" tabindex="0" ' +
-    'aria-label="开始 ' + esc(t.title) + ' 的番茄钟" style="--group:' + g.color + ';--group-soft:' + rgba(g.color, .13) + '">' +
+    'aria-label="开始 ' + esc(t.title) + ' 的专注计时" style="--group:' + g.color + ';--group-soft:' + rgba(g.color, .13) + '">' +
     '<button type="button" class="task-check" data-action="toggle-task" data-id="' + esc(t.id) + '" ' +
     'aria-label="' + (t.done ? "恢复为未完成" : "标记为已完成") + '" aria-pressed="' + t.done + '">' + (t.done ? "✓" : "") + '</button>' +
     '<div class="task-info"><div class="task-title">' + esc(t.title) + '</div>' +
-    '<div class="task-meta">已完成 ' + (Number(t.completedPomodoros) || 0) + ' 个番茄' + (selected ? ' · 刚刚在专注' : '') + '</div></div>' +
+    '<div class="task-meta">已种下 ' + (Number(t.completedPomodoros) || 0) + ' 株植物 · ' + modeLabel + (selected ? ' · 刚刚在专注' : '') + '</div>' +
+    '<div class="task-progress"><span class="progress-title">进度 ' + progress + '%</span>' +
+      '<input type="range" class="progress-range" data-progress-id="' + esc(t.id) + '" min="0" max="100" step="5" value="' + progress + '" ' +
+      'aria-label="更新 ' + esc(t.title) + ' 的完成进度" onclick="event.stopPropagation()" oninput="onTaskProgressInput(this)" onchange="onTaskProgressChange(this)">' +
+    '</div></div>' +
     '<span class="task-start" aria-hidden="true">开始 ▶</span>' +
     '<button type="button" class="icon-mini" data-action="edit-task" data-id="' + esc(t.id) + '" title="编辑小任务" aria-label="编辑小任务">✎</button>' +
+    '<button type="button" class="icon-mini task-del" data-action="delete-task" data-id="' + esc(t.id) + '" title="删除小任务" aria-label="删除小任务">✕</button>' +
+  '</div>';
+}
+
+function archiveRowHtml(t){
+  const progress = clampInt(t.progress, 0, 100, 100);
+  return '<div class="archive-row">' +
+    '<div class="archive-info"><div class="archive-title">' + esc(t.title) + '</div>' +
+    '<div class="archive-meta">已种下 ' + (Number(t.completedPomodoros) || 0) + ' 株植物 · 进度 ' + progress + '%</div></div>' +
+    '<button type="button" class="soft-btn" data-action="restart-task" data-id="' + esc(t.id) + '">重新开始</button>' +
     '<button type="button" class="icon-mini task-del" data-action="delete-task" data-id="' + esc(t.id) + '" title="删除小任务" aria-label="删除小任务">✕</button>' +
   '</div>';
 }
@@ -779,19 +982,23 @@ function renderGroupPanel(){
     return;
   }
   if(state.currentGroupId !== g.id) state.currentGroupId = g.id;
-  const tasks = tasksInGroup(g.id);
+  const allTasks = tasksInGroup(g.id, true);
+  const tasks = allTasks.filter(t => !t.archived);
+  const archived = allTasks.filter(t => t.archived);
   const doneCount = tasks.filter(t => t.done).length;
-  const pomoCount = tasks.reduce((a, t) => a + (Number(t.completedPomodoros) || 0), 0);
+  const pomoCount = allTasks.reduce((a, t) => a + (Number(t.completedPomodoros) || 0), 0);
   host.innerHTML = '<div class="group-panel" style="--group:' + g.color + ';--group-soft:' + rgba(g.color, .13) + '">' +
     '<div class="group-head">' +
       '<div class="group-title-wrap">' +
         '<div class="group-title-row"><span class="color-dot"></span><h2>' + esc(g.name) + '</h2></div>' +
         '<p class="group-desc">' + esc(g.description || "按自己的节奏来") + '</p>' +
         '<div class="group-meta">' +
-          '<span class="pill">每个番茄 ' + g.defaultDuration + ' 分钟</span>' +
-          '<span class="pill">' + tasks.length + ' 个小任务</span>' +
+          '<span class="pill ability">核心能力：' + esc(g.ability || "待标注") + '</span>' +
+          '<span class="pill">每株植物 ' + g.defaultDuration + ' 分钟</span>' +
+          '<span class="pill">' + tasks.length + ' 个进行中</span>' +
+          (archived.length ? '<span class="pill">已归档 ' + archived.length + '</span>' : '') +
           '<span class="pill">已完成 ' + doneCount + '/' + tasks.length + '</span>' +
-          '<span class="pill">累计 ' + pomoCount + ' 个番茄</span>' +
+          '<span class="pill">累计种下 ' + pomoCount + ' 株</span>' +
         '</div>' +
       '</div>' +
       '<div class="group-actions">' +
@@ -799,11 +1006,15 @@ function renderGroupPanel(){
         '<button type="button" class="soft-btn warn" data-action="delete-group" data-id="' + esc(g.id) + '">删除</button>' +
       '</div>' +
     '</div>' +
-    '<div class="task-head"><h3>小任务</h3><span class="task-head-note">点一下就开始；完成与否，由你决定。</span></div>' +
+    '<div class="task-head"><h3>小任务</h3><span class="task-head-note">点一下就开始；进度条可以随时拖动。</span></div>' +
     '<div class="task-list">' +
-      (tasks.length ? tasks.map(t => taskRowHtml(t, g)).join("") : '<div class="empty-tip">这个时间组还没有小任务，加一个吧。</div>') +
+      (tasks.length ? tasks.map(t => taskRowHtml(t, g)).join("") :
+        '<div class="empty-tip">' + (archived.length ? "暂时没有进行中的小任务，可以添加一个，或从归档里重新开始。" : "这个时间组还没有小任务，加一个吧。") + '</div>') +
     '</div>' +
     '<button type="button" class="add-task-btn" onclick="openTaskModal()">＋ 添加小任务</button>' +
+    (archived.length
+      ? '<details class="archive-box"><summary>📦 已完成归档（' + archived.length + '）</summary><div class="archive-list">' + archived.map(archiveRowHtml).join("") + '</div></details>'
+      : '') +
   '</div>';
 }
 
@@ -818,6 +1029,7 @@ document.addEventListener("click", e => {
   if(action === "start-task"){ startTimer(id); return; }
   if(action === "toggle-task"){ toggleTaskDone(id); return; }
   if(action === "edit-task"){ openTaskModal(id); return; }
+  if(action === "restart-task"){ restartArchivedTask(id); return; }
   if(action === "delete-task"){ deleteTask(id); }
 });
 document.addEventListener("keydown", e => {
@@ -851,7 +1063,7 @@ function openModal(html){
   const body = document.getElementById("modal-body");
   body.innerHTML = html;
   document.getElementById("modal-mask").classList.add("show");
-  const inp = body.querySelector("input[type=text]");
+  const inp = body.querySelector("input[type=text], textarea");
   if(inp) setTimeout(() => inp.focus(), 60);
 }
 function closeModal(){ document.getElementById("modal-mask").classList.remove("show"); }
@@ -868,11 +1080,16 @@ function openGroupModal(groupId){
     '<button type="button" class="color-opt' + (c === modalSel.color ? " sel" : "") + '" style="--swatch:' + c + '" ' +
     'data-color="' + c + '" onclick="pickGroupColor(this)" aria-label="选择颜色" title="' + c + '"></button>'
   ).join("");
+  const abilityOptions = ABILITY_SUGGESTIONS.map(a => '<option value="' + a + '"></option>').join("");
   openModal(
       '<h3>' + (g ? "编辑时间组" : "新建时间组") + '</h3>' +
       '<div class="field"><label for="m-group-name">时间组名称</label><input type="text" id="m-group-name" maxlength="30" value="' + (g ? esc(g.name) : "") + '" placeholder="例如：通关组"></div>' +
+      '<div class="field"><label for="m-group-ability">核心能力（这件事主要在调用哪种能力？）</label>' +
+      '<input type="text" id="m-group-ability" list="ability-suggestions" maxlength="30" value="' + (g ? esc(g.ability || "") : "") + '" placeholder="例如：语言整理 / 视觉审美 / 逻辑推理">' +
+      '<datalist id="ability-suggestions">' + abilityOptions + '</datalist>' +
+      '<div class="field-hint">能力相近的任务放在同一组。留空也可以，之后随时能补。</div></div>' +
       '<div class="field"><label for="m-group-desc">给这个组一句话</label><input type="text" id="m-group-desc" maxlength="80" value="' + (g ? esc(g.description) : "") + '" placeholder="例如：只做一小步，不求完美"></div>' +
-      '<div class="field"><label for="m-group-min">每个番茄的时长（分钟）</label><input type="number" id="m-group-min" min="1" max="180" value="' + (g ? g.defaultDuration : 25) + '"></div>' +
+      '<div class="field"><label for="m-group-min">每株植物的时长（分钟）</label><input type="number" id="m-group-min" min="1" max="180" value="' + (g ? g.defaultDuration : 25) + '"></div>' +
       '<div class="field"><label>颜色（柔和区分就好）</label><div class="color-pick">' + colors + '</div></div>' +
       '<div class="modal-actions"><button type="button" class="m-btn cancel" onclick="closeModal()">取消</button>' +
       '<button type="button" class="m-btn ok" onclick="submitGroup()">' + (g ? "保存" : "创建") + '</button></div>'
@@ -888,19 +1105,20 @@ function submitGroup(){
   const name = document.getElementById("m-group-name").value.trim();
   if(!name){ toast("先给时间组起个名字吧"); return; }
   const desc = document.getElementById("m-group-desc").value.trim();
+  const ability = document.getElementById("m-group-ability").value.trim().slice(0, 30);
   const mins = parseInt(document.getElementById("m-group-min").value, 10);
-  if(!Number.isFinite(mins) || mins < 1 || mins > 180){ toast("番茄时长请填 1–180 分钟"); return; }
+  if(!Number.isFinite(mins) || mins < 1 || mins > 180){ toast("专注时长请填 1–180 分钟"); return; }
   const color = modalSel.color || nextGroupColor();
   if(modalSel.groupId){
     const g = getGroup(modalSel.groupId);
     if(!g){ closeModal(); return; }
-    g.name = name; g.description = desc; g.defaultDuration = mins; g.color = color;
+    g.name = name; g.description = desc; g.defaultDuration = mins; g.color = color; g.ability = ability;
     if(timer && timer.groupId === g.id){ timer.groupName = g.name; saveTimer(); }
     saveState(); closeModal(); renderHome();
     if(timer) renderTimer();
     toast("时间组已更新");
   }else{
-    const g = { id: uid(), name, color, description: desc, defaultDuration: mins };
+    const g = { id: uid(), name, color, description: desc, defaultDuration: mins, ability };
     state.timeGroups.push(g);
     state.currentGroupId = g.id;
     state.currentTaskId = null;
@@ -911,7 +1129,7 @@ function submitGroup(){
 function deleteGroup(id){
   const g = getGroup(id);
   if(!g) return;
-  const n = tasksInGroup(id).length;
+  const n = tasksInGroup(id, true).length;
   const active = timer && timer.groupId === id;
   const msg = "确定删除时间组「" + g.name + "」吗？" +
     (n ? "组内 " + n + " 个小任务会一起移除，" : "") + "已完成的记录会保留。" +
@@ -934,25 +1152,43 @@ function openTaskModal(taskId){
   const t = taskId ? getTask(taskId) : null;
   const g = t ? getGroup(t.groupId) : currentGroup();
   if(!g){ toast("先创建一个时间组吧"); return; }
-  modalSel = { taskId: taskId || null };
+  const currentKeep = t ? (t.keepMode === "archive" ? "archive" : "longterm") : "longterm";
+  modalSel = { taskId: taskId || null, keepMode: currentKeep };
   const groupField = t
     ? '<div class="field"><label for="m-task-group">所属时间组</label><select id="m-task-group">' +
-        state.timeGroups.map(x => '<option value="' + esc(x.id) + '"' + (x.id === t.groupId ? " selected" : "") + '>' + esc(x.name) + '</option>').join("") +
-      '</select></div>'
-    : '<div class="field"><label>所属时间组</label><div class="readonly-box">' + esc(g.name) + '</div></div>';
+        state.timeGroups.map(x => '<option value="' + esc(x.id) + '"' + (x.id === t.groupId ? " selected" : "") + '>' + esc(x.name) + (x.ability ? ' · ' + esc(x.ability) : '') + '</option>').join("") +
+      '</select><div class="field-hint">按能力选组：哪一组更像这件事要调用的大脑能力？</div></div>'
+    : '<div class="field"><label>所属时间组</label><div class="readonly-box">' + esc(g.name) + (g.ability ? '<span class="ability-inline">核心能力：' + esc(g.ability) + '</span>' : '') + '</div>' +
+      '<div class="field-hint">按能力选组：哪一组更像这件事要调用的大脑能力？</div></div>';
+  const keepField = '<div class="field"><label>保留方式</label><div class="radio-cards">' +
+    '<div class="radio-card' + (currentKeep === "longterm" ? " sel" : "") + '" id="tm-longterm" onclick="pickTaskMode(\'longterm\')">' +
+      '<div class="radio-dot"></div><div><div class="rc-title">长期保留</div>' +
+      '<div class="rc-desc">完成后继续留在组里，可以反复专注；想重新开始时也可以取消完成。</div></div></div>' +
+    '<div class="radio-card' + (currentKeep === "archive" ? " sel" : "") + '" id="tm-archive" onclick="pickTaskMode(\'archive\')">' +
+      '<div class="radio-dot"></div><div><div class="rc-title">完成即归档</div>' +
+      '<div class="rc-desc">勾选完成或进度拖到 100% 时，自动收进本组的「已完成归档」，列表保持清爽。</div></div></div>' +
+  '</div></div>';
   openModal(
       '<h3>' + (t ? "编辑小任务" : "添加小任务") + '</h3>' +
       '<div class="field"><label for="m-task-title">小任务名称</label><input type="text" id="m-task-title" maxlength="60" value="' + (t ? esc(t.title) : "") + '" placeholder="例如：背 20 个单词"></div>' +
-      groupField +
+      groupField + keepField +
       '<div class="modal-actions"><button type="button" class="m-btn cancel" onclick="closeModal()">取消</button>' +
       '<button type="button" class="m-btn ok" onclick="submitTask()">' + (t ? "保存" : "添加") + '</button></div>'
   );
   const inp = document.getElementById("m-task-title");
   inp.addEventListener("keydown", e => { if(e.key === "Enter") submitTask(); });
 }
+function pickTaskMode(mode){
+  modalSel.keepMode = mode === "archive" ? "archive" : "longterm";
+  const a = document.getElementById("tm-longterm");
+  const b = document.getElementById("tm-archive");
+  if(a) a.classList.toggle("sel", modalSel.keepMode === "longterm");
+  if(b) b.classList.toggle("sel", modalSel.keepMode === "archive");
+}
 function submitTask(){
   const title = document.getElementById("m-task-title").value.trim();
   if(!title){ toast("给小任务起个名字吧"); return; }
+  const keepMode = modalSel.keepMode === "archive" ? "archive" : "longterm";
   if(modalSel.taskId){
     const t = getTask(modalSel.taskId);
     if(!t){ closeModal(); return; }
@@ -960,24 +1196,99 @@ function submitTask(){
     const g = getGroup(gid);
     if(!g){ toast("请选择时间组"); return; }
     const moving = t.groupId !== gid;
-    t.title = title; t.groupId = gid;
+    t.title = title; t.groupId = gid; t.keepMode = keepMode;
+    if(keepMode === "archive" && (t.done || (Number(t.progress) || 0) >= 100)){
+      t.done = true; t.archived = true;
+    }else if(keepMode === "longterm"){
+      t.archived = false;
+    }
     if(moving && state.currentTaskId === t.id) state.currentTaskId = null;
     saveState(); closeModal(); renderHome();
-    toast("小任务已更新");
+    toast(t.archived ? "小任务已更新并归档 📦" : "小任务已更新");
   }else{
     const g = currentGroup();
     if(!g){ toast("先创建一个时间组吧"); return; }
-    state.tasks.push({ id: uid(), groupId: g.id, title, done: false, completedPomodoros: 0 });
+    state.tasks.push(defaultTask(uid(), g.id, title, keepMode));
     saveState(); closeModal(); renderHome();
-    toast("小任务已添加");
+    toast(keepMode === "archive" ? "小任务已添加，完成后会自动归档" : "小任务已添加");
   }
 }
 function toggleTaskDone(id){
   const t = getTask(id);
-  if(!t) return;
-  t.done = !t.done;
+  if(!t || t.archived) return;
+  if(t.done){
+    t.done = false;
+    t.progress = 0;
+    saveState(); renderHome();
+    toast("已恢复为未完成，按你的节奏来");
+    return;
+  }
+  t.done = true;
+  t.progress = 100;
+  if(t.keepMode === "archive") t.archived = true;
   saveState(); renderHome();
-  toast(t.done ? "已标记完成，做得很好" : "已恢复为未完成，按你的节奏来");
+  toast(t.archived ? "已完成并归档到「已完成」 📦" : "已标记完成，做得很好");
+}
+function applyTaskProgress(t, value){
+  const v = clampInt(value, 0, 100, 0);
+  t.progress = v;
+  if(v >= 100){
+    t.done = true;
+    if(t.keepMode === "archive") t.archived = true;
+  }else{
+    t.done = false;
+    if(t.keepMode === "archive") t.archived = false;
+  }
+  return v;
+}
+function onTaskProgressInput(inp){
+  const t = getTask(inp.dataset.progressId);
+  if(!t) return;
+  const v = applyTaskProgress(t, inp.value);
+  const label = inp.previousElementSibling;
+  if(label) label.textContent = "进度 " + v + "%";
+  saveState();
+}
+function onTaskProgressChange(inp){
+  const t = getTask(inp.dataset.progressId);
+  if(!t) return;
+  if(t.archived) toast("已完成并归档到「已完成」 📦");
+  else if(t.done) toast("已标记完成，做得很好");
+  saveState(); renderHome();
+}
+function onTimerProgressInput(inp){
+  if(!timer) return;
+  const t = getTask(timer.taskId);
+  if(!t) return;
+  const v = applyTaskProgress(t, inp.value);
+  const label = document.getElementById("timer-progress-val");
+  if(label) label.textContent = v + "%";
+  const hint = document.getElementById("timer-progress-hint");
+  if(hint){
+    hint.textContent = t.archived
+      ? "已归档到本组的「已完成归档」。把进度拖回 100% 以下，或回到时间组点「重新开始」，都可以恢复。"
+      : t.keepMode === "archive"
+        ? "拖到 100% 会标记完成并自动归档；先保存一部分进度也可以。"
+        : "拖到 100% 会标记完成；长期保留的任务完成后仍会留在组里。";
+  }
+  saveState();
+}
+function onTimerProgressChange(inp){
+  if(!timer) return;
+  const t = getTask(timer.taskId);
+  if(!t) return;
+  if(t.archived) toast("已完成并归档到「已完成」 📦");
+  else if(t.done) toast("已标记完成，做得很好");
+  saveState(); renderTimer(); renderHome();
+}
+function restartArchivedTask(id){
+  const t = getTask(id);
+  if(!t || !t.archived) return;
+  t.archived = false;
+  t.done = false;
+  t.progress = 0;
+  saveState(); renderHome();
+  toast("已恢复到进行中，慢慢来");
 }
 function deleteTask(id){
   const t = getTask(id);
@@ -994,10 +1305,11 @@ function deleteTask(id){
   toast("已删除小任务");
 }
 
-/* ================= 番茄计时 ================= */
+/* ================= 专注种植计时 ================= */
 function startTimer(taskId){
   const t = getTask(taskId);
   if(!t) return;
+  if(t.archived){ toast("这个任务已经完成归档了，可以先在归档里重新开始"); return; }
   if(timer) closeTimer();
   const g = getGroup(t.groupId);
   if(!g){ toast("这个小任务的时间组不存在了"); return; }
@@ -1033,6 +1345,32 @@ function closeTimer(){
   releaseWakeLock();
   renderHome();
 }
+function finishTimer(){
+  if(!timer) return;
+  if(timer.phase === "done"){ closeTimer(); return; }
+  if(timer.running) applyElapsed();
+  if(!timer) return;
+  if(timer.phase === "done"){ closeTimer(); return; }
+  const elapsedSec = Math.max(0, timer.totalSec - timer.remaining);
+  if(elapsedSec < 1){
+    closeTimer();
+    toast("本次不足 1 秒，没有产生记录");
+    return;
+  }
+  const mins = Math.max(0.1, Math.round((elapsedSec / 60) * 10) / 10);
+  state.completionRecords.push({
+    id: uid(),
+    time: Date.now(),
+    groupName: timer.groupName,
+    taskName: timer.taskName,
+    duration: mins,
+    partial: true
+  });
+  saveState();
+  const note = "已记录本次专注 " + fmtDuration(mins) + "，先去忙别的吧 🌿";
+  closeTimer();
+  toast(note);
+}
 function startTicking(){ if(!tickHandle && timer && timer.phase === "focus" && timer.running) tickHandle = setInterval(tick, 300); }
 function stopTicking(){ if(tickHandle){ clearInterval(tickHandle); tickHandle = null; } }
 
@@ -1056,14 +1394,15 @@ function completeRound(){
     time: Date.now(),
     groupName: timer.groupName,
     taskName: timer.taskName,
-    duration: timer.durationMin
+    duration: timer.durationMin,
+    partial: false
   });
   saveState();
   saveTimer();
   stopTicking();
   renderHome();
   beepSoft();
-  toast("这一轮完成了，今天又往前了一小步 🌼");
+  toast("🌱 一株植物长成了，今天又往前了一小步");
 }
 function tick(){
   if(!timer) return;
@@ -1110,6 +1449,7 @@ function restartTimer(){
   if(!timer) return;
   const t = getTask(timer.taskId), g = getGroup(timer.groupId);
   if(!t || !g){ toast("这个任务或时间组已经不在了"); closeTimer(); return; }
+  if(t.archived){ toast("这个任务已经完成归档了，需要先在归档里重新开始"); return; }
   stopTicking();
   timer.taskName = t.title;
   timer.groupName = g.name;
@@ -1131,25 +1471,51 @@ function renderTimer(){
   overlay.style.setProperty("--ring-color", color || "var(--accent)");
   overlay.classList.toggle("done", timer.phase === "done");
   const done = timer.phase === "done";
+  const task = getTask(timer.taskId);
+  const topFinish = document.getElementById("timer-top-finish");
+  if(topFinish) topFinish.textContent = done ? "✓ 已完成" : "■ 结束并记录";
   document.getElementById("timer-group-chip").innerHTML =
     '<span class="chip-dot"></span>' + esc(timer.groupName) + ' · ' + timer.durationMin + ' 分钟';
   document.getElementById("timer-task-name").textContent = timer.taskName;
   document.getElementById("ring-time").textContent = fmtClock(timer.remaining);
-  document.getElementById("ring-state").textContent = done ? "这一轮完成了" : (timer.running ? "专注中" : "已暂停，按开始继续");
+  document.getElementById("ring-state").textContent = done ? "🌱 一株植物长成了" : (timer.running ? "专注中" : "已暂停，按开始继续");
   const progress = timer.totalSec > 0 ? Math.max(0, Math.min(1, 1 - timer.remaining / timer.totalSec)) : 1;
   const ring = document.getElementById("ring-fg");
   ring.setAttribute("stroke-dasharray", RING_LEN);
   ring.setAttribute("stroke-dashoffset", RING_LEN * (1 - progress));
-  const todayCount = recordsOnDate(todayStr()).length;
+  const todayCount = fullRounds(recordsOnDate(todayStr()));
   document.getElementById("timer-note").textContent = done
-    ? "今天已经完成 " + todayCount + " 个番茄。歇一会儿，或者再来一轮，都可以。"
+    ? (task && task.archived
+        ? "今天已经种下 " + todayCount + " 株植物。这个任务已经归档，歇一会儿也很好。"
+        : "今天已经种下 " + todayCount + " 株植物。歇一会儿，或者再种一株，都可以。")
     : timer.running ? "只做一小步，不求完美。" : "停一下也没关系，准备好再继续。";
+  const pbox = document.getElementById("timer-progress-box");
+  if(pbox){
+    const show = done && !!task;
+    pbox.style.display = show ? "block" : "none";
+    if(show){
+      const taskProgress = clampInt(task.progress, 0, 100, 0);
+      const range = document.getElementById("timer-progress-range");
+      if(range && document.activeElement !== range) range.value = taskProgress;
+      const val = document.getElementById("timer-progress-val");
+      if(val) val.textContent = taskProgress + "%";
+      const hint = document.getElementById("timer-progress-hint");
+      if(hint) hint.textContent = task.archived
+        ? "已归档到本组的「已完成归档」。把进度拖回 100% 以下，或回到时间组点「重新开始」，都可以恢复。"
+        : task.keepMode === "archive"
+          ? "拖到 100% 会标记完成并自动归档；先保存一部分进度也可以。"
+          : "拖到 100% 会标记完成；长期保留的任务完成后仍会留在组里。";
+    }
+  }
   let btns = "";
   if(done){
-    btns = '<button type="button" class="t-btn primary" onclick="closeTimer()">回到时间组</button>' +
-           '<button type="button" class="t-btn secondary" onclick="restartTimer()">再来一轮</button>';
+    btns = '<button type="button" class="t-btn primary" onclick="closeTimer()">回到时间组</button>';
+    if(task && !task.archived){
+      btns += '<button type="button" class="t-btn secondary" onclick="restartTimer()">再来一轮</button>';
+    }
   }else{
     btns = '<button type="button" class="t-btn primary" onclick="togglePause()">' + (timer.running ? "暂停" : "开始") + '</button>' +
+           '<button type="button" class="t-btn end-btn" onclick="finishTimer()">结束并记录</button>' +
            '<button type="button" class="t-btn secondary" onclick="resetTimer()">重置</button>';
   }
   document.getElementById("timer-controls").innerHTML = btns;
@@ -1193,9 +1559,9 @@ function renderStats(){
   const records = state.completionRecords;
   const todays = recordsOnDate(todayStr());
   document.getElementById("stat-cards").innerHTML =
-      '<div class="stat-card"><div class="v">' + todays.length + ' 个</div><div class="l">今天完成的番茄</div></div>' +
+      '<div class="stat-card"><div class="v">' + fullRounds(todays) + ' 株</div><div class="l">今天种下的植物</div></div>' +
       '<div class="stat-card"><div class="v">' + fmtDuration(sumDuration(todays)) + '</div><div class="l">今日专注时长</div></div>' +
-      '<div class="stat-card"><div class="v">' + records.length + ' 个</div><div class="l">累计完成番茄</div></div>' +
+      '<div class="stat-card"><div class="v">' + fullRounds(records) + ' 株</div><div class="l">累计种下植物</div></div>' +
       '<div class="stat-card"><div class="v">' + fmtDuration(sumDuration(records)) + '</div><div class="l">累计专注时长</div></div>';
 
   // 最近 7 天
@@ -1241,12 +1607,12 @@ function renderStats(){
   // 最近记录
   const recent = [...records].sort((a, b) => b.time - a.time).slice(0, 30);
   document.getElementById("recent-records").innerHTML = recent.length === 0
-    ? '<div class="empty-tip">完成一轮番茄后，会在这里留下一条轻轻松松的记录。</div>'
+    ? '<div class="empty-tip">种下一株植物或提前结束计时后，会在这里留下一条轻轻松松的记录。</div>'
     : recent.map(r => {
         const d = new Date(r.time);
         return '<div class="record-row"><span class="d">' + (dateStr(d) === todayStr() ? "今天" : (d.getMonth() + 1) + "/" + d.getDate()) +
           ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + '</span>' +
-          '<span class="n">' + esc(r.taskName) + ' <small>· ' + esc(r.groupName) + '</small></span>' +
+          '<span class="n">' + esc(r.taskName) + ' <small>· ' + esc(r.groupName) + (r.partial ? ' · 提前结束' : '') + '</small></span>' +
           '<span class="s">' + fmtDuration(r.duration) + '</span></div>';
       }).join("");
   renderMonthSummary();
@@ -1274,10 +1640,10 @@ function renderMonthSummary(){
   const activeDays = Object.keys(byDay).length;
   const daysInMonth = new Date(y, mo + 1, 0).getDate();
   let html = "";
-  if(ss.length === 0) html += '<div class="empty-tip">这个月还没有完成记录，慢慢来就好。</div>';
+  if(ss.length === 0) html += '<div class="empty-tip">这个月还没有专注记录，慢慢来就好。</div>';
   html += '<div class="month-stats">' +
     '<div class="mstat"><div class="v">' + fmtDuration(total) + '</div><div class="l">专注时长</div></div>' +
-    '<div class="mstat"><div class="v">' + ss.length + ' 个</div><div class="l">完成番茄</div></div>' +
+    '<div class="mstat"><div class="v">' + fullRounds(ss) + ' 株</div><div class="l">种下植物</div></div>' +
     '<div class="mstat"><div class="v">' + activeDays + ' 天</div><div class="l">活跃天数</div></div>' +
     '<div class="mstat"><div class="v">' + fmtDuration(activeDays ? total / activeDays : 0) + '</div><div class="l">日均专注</div></div>' +
   '</div>';
@@ -1344,6 +1710,10 @@ function openSettings(){
       '<h3>⚙️ 设置</h3>' +
       '<div class="field"><label>主题配色（点击立即生效，自动记住选择）</label>' +
       '<div class="radio-cards">' + cards + '</div></div>' +
+      '<div class="field"><label>AI 助手</label>' +
+      '<div class="ai-status-row"><span>✨ 帮我理一理：按核心能力把任务自动分到时间组</span>' +
+      '<button type="button" class="soft-btn" onclick="openAISettings(\'settings\')">' + (aiReady() ? "修改配置" : "配置 API") + '</button></div>' +
+      '<div class="field-hint">' + (aiReady() ? '当前模型：' + esc(aiConfig.model) + '（接口与密钥只保存在本机）' : '支持 OpenAI 兼容格式的接口，例如 DeepSeek、OpenAI、通义千问兼容模式。') + '</div></div>' +
       '<div class="modal-actions"><button type="button" class="m-btn ok" onclick="closeModal()">完成</button></div>'
   );
 }
@@ -1353,6 +1723,288 @@ function pickTheme(t){
   if(document.getElementById("view-stats").classList.contains("show")) renderStats();
   openSettings();
   toast("已切换主题：" + THEMES[t].emoji + " " + THEMES[t].name);
+}
+
+/* ================= AI 助手：接入 OpenAI 兼容接口 ================= */
+function loadAIConfig(){
+  try{
+    const raw = localStorage.getItem(LS_AI);
+    if(raw){
+      const c = JSON.parse(raw);
+      if(c && typeof c === "object"){
+        return { endpoint: String(c.endpoint || ""), apiKey: String(c.apiKey || ""), model: String(c.model || "") };
+      }
+    }
+  }catch(e){}
+  return { endpoint: "", apiKey: "", model: "" };
+}
+function saveAIConfig(){
+  try{ localStorage.setItem(LS_AI, JSON.stringify(aiConfig)); }catch(e){}
+}
+function aiReady(){ return !!(aiConfig.endpoint && aiConfig.model); }
+function openAISettings(returnTo){
+  aiReturnTo = returnTo === "assistant" ? "assistant" : "settings";
+  const hint = aiReturnTo === "assistant"
+    ? "配置好后会自动回到「帮我理一理」，已经写下的任务不会丢。"
+    : "支持 OpenAI 兼容格式的接口，例如 DeepSeek、OpenAI、通义千问兼容模式等。";
+  openModal(
+      '<h3>🔌 接入 AI 接口</h3>' +
+      '<div class="assign-summary">' + hint + '</div>' +
+      '<div class="field"><label for="ai-endpoint">接口地址（OpenAI 兼容）</label>' +
+      '<input type="text" id="ai-endpoint" maxlength="300" value="' + esc(aiConfig.endpoint) + '" placeholder="https://api.deepseek.com/chat/completions">' +
+      '<div class="field-hint">一般以 /chat/completions 结尾。</div>' +
+      '<div class="preset-row">' +
+        '<button type="button" class="mini-btn" onclick="fillAIPreset(\'deepseek\')">DeepSeek</button>' +
+        '<button type="button" class="mini-btn" onclick="fillAIPreset(\'openai\')">OpenAI</button>' +
+        '<button type="button" class="mini-btn" onclick="fillAIPreset(\'qwen\')">通义千问</button>' +
+      '</div></div>' +
+      '<div class="field"><label for="ai-model">模型名称</label>' +
+      '<input type="text" id="ai-model" maxlength="80" value="' + esc(aiConfig.model) + '" placeholder="例如：deepseek-chat"></div>' +
+      '<div class="field"><label for="ai-key">API Key</label>' +
+      '<input type="password" id="ai-key" maxlength="300" autocomplete="off" value="' + esc(aiConfig.apiKey) + '" placeholder="粘贴你的 API Key">' +
+      '<div class="field-hint">密钥只保存在本机浏览器，只会发给你填写的接口地址；请不要在公共电脑上保存。</div></div>' +
+      '<div class="modal-actions"><button type="button" class="m-btn cancel" onclick="cancelAISettings()">取消</button>' +
+      '<button type="button" class="m-btn ok" onclick="submitAISettings()">保存</button></div>'
+  );
+}
+function fillAIPreset(key){
+  const p = AI_PRESETS[key];
+  if(!p) return;
+  document.getElementById("ai-endpoint").value = p.endpoint;
+  document.getElementById("ai-model").value = p.model;
+}
+function cancelAISettings(){
+  if(aiReturnTo === "assistant"){
+    aiReturnTo = "settings";
+    openAssistantModal(assistantDraft);
+  }else{
+    openSettings();
+  }
+}
+function submitAISettings(){
+  const endpoint = document.getElementById("ai-endpoint").value.trim();
+  const model = document.getElementById("ai-model").value.trim();
+  const apiKey = document.getElementById("ai-key").value.trim();
+  if(!/^https?:\/\//i.test(endpoint)){ toast("接口地址需要以 http:// 或 https:// 开头"); return; }
+  if(!model){ toast("请填写模型名称"); return; }
+  aiConfig = { endpoint, model, apiKey };
+  saveAIConfig();
+  if(aiReturnTo === "assistant"){
+    aiReturnTo = "settings";
+    openAssistantModal(assistantDraft);
+    toast("接口已保存，继续来分任务");
+  }else{
+    openSettings();
+    toast("接口已保存");
+  }
+}
+
+function openAssistantModal(draft, error){
+  if(typeof draft === "string") assistantDraft = draft;
+  assistantState = null;
+  const groupsInfo = state.timeGroups.length
+    ? state.timeGroups.map(g => esc(g.name) + (g.ability ? "（" + esc(g.ability) + "）" : "")).join(" · ")
+    : "还没有时间组，请先新建一个";
+  openModal(
+      '<h3>✨ 帮我理一理</h3>' +
+      '<div class="assign-summary">把今天想到的事都写下来，不用分类。我会按“主要调用哪种能力”放进你的时间组；分好后你可以再调整。</div>' +
+      '<div class="field"><label for="ai-tasks">今天想做的事（一行一个）</label>' +
+      '<textarea id="ai-tasks" maxlength="2000" placeholder="写周报&#10;做PPT配色&#10;回复工作消息&#10;整理文献笔记&#10;设计海报排版&#10;想下周工作计划">' + esc(assistantDraft) + '</textarea>' +
+      '<div class="field-hint">现有时间组：' + groupsInfo + '</div></div>' +
+      (error ? '<div class="ai-error">' + esc(error) + '</div>' : '') +
+      '<div class="ai-status-line" id="ai-status-line"></div>' +
+      '<div class="modal-actions"><button type="button" class="m-btn cancel" onclick="closeModal()">取消</button>' +
+      '<button type="button" class="m-btn ok" id="ai-ask-btn" onclick="askAssistant()">交给助手分组</button></div>'
+  );
+}
+function parseTaskLines(raw){
+  return String(raw || "").split(/\r?\n/)
+    .map(line => line.trim().replace(/^(?:[-*•·]|\d+[.、)])\s*/, "").trim())
+    .filter(Boolean)
+    .slice(0, 50);
+}
+async function askAssistant(){
+  const input = document.getElementById("ai-tasks");
+  if(!input) return;
+  const raw = input.value.trim();
+  const tasks = parseTaskLines(raw);
+  if(!tasks.length){ toast("先写下今天想做的事，一行一个"); return; }
+  if(!state.timeGroups.length){ toast("先新建一个时间组，再让助手帮忙分组"); return; }
+  assistantDraft = raw;
+  if(!aiReady()){
+    toast("先在设置里配置 AI 接口");
+    openAISettings("assistant");
+    return;
+  }
+  const btn = document.getElementById("ai-ask-btn");
+  const status = document.getElementById("ai-status-line");
+  if(btn){ btn.disabled = true; btn.textContent = "正在想…"; }
+  if(status) status.textContent = "正在按能力帮你分组，稍等一下…";
+  try{
+    const data = await requestAIAssignments(tasks);
+    const results = normalizeAssignments(data, tasks);
+    openAssistantPreview(results);
+  }catch(err){
+    openAssistantModal(raw, aiErrorText(err));
+  }
+}
+function parseAIContent(text){
+  let s = String(text || "").trim();
+  s = s.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "").trim();
+  const tryParse = t => { try{ return JSON.parse(t); }catch(e){ return null; } };
+  let data = tryParse(s);
+  if(!data){
+    const a = s.indexOf("{"), b = s.lastIndexOf("}");
+    if(a >= 0 && b > a) data = tryParse(s.slice(a, b + 1));
+  }
+  if(!data){
+    const a = s.indexOf("["), b = s.lastIndexOf("]");
+    if(a >= 0 && b > a) data = tryParse(s.slice(a, b + 1));
+  }
+  if(!data) throw new Error("AI 返回的内容没法解析，请再试一次");
+  return data;
+}
+function normalizeAssignments(data, tasks){
+  const list = Array.isArray(data) ? data : (data && Array.isArray(data.assignments) ? data.assignments : null);
+  if(!list) throw new Error("AI 返回的格式不太对，请再试一次");
+  const groups = state.timeGroups;
+  const gids = new Set(groups.map(g => g.id));
+  const pool = list.map(item => ({
+    task: String(item && item.task || "").trim(),
+    groupId: String(item && item.groupId || ""),
+    reason: String(item && item.reason || "").trim()
+  }));
+  const used = new Set();
+  function take(predicate){
+    for(let k = 0; k < pool.length; k++){
+      if(!used.has(k) && predicate(pool[k])){ used.add(k); return pool[k]; }
+    }
+    return null;
+  }
+  return tasks.map(task => {
+    const item = take(a => a.task === task)
+      || take(a => a.task && (a.task.includes(task) || task.includes(a.task)))
+      || take(() => true);
+    const groupId = item && gids.has(item.groupId) ? item.groupId : (groups[0] ? groups[0].id : "");
+    return {
+      task,
+      groupId,
+      reason: item && item.reason ? item.reason.slice(0, 90) : "按能力放进最接近的时间组，你可以再调整"
+    };
+  });
+}
+async function requestAIAssignments(tasks){
+  if(!aiReady()) throw new Error("还没有配置 AI 接口");
+  const groups = state.timeGroups;
+  const groupLines = groups.map(g =>
+    "- groupId: " + g.id + " | 名称: " + g.name + " | 核心能力: " + (g.ability || "未标注") + " | 描述: " + (g.description || "无")
+  ).join("\n");
+  const systemPrompt =
+    "你是一个温和、务实的时间管理助手，帮用户按「大脑主要调用哪种能力」进行时间分组。\n" +
+    "现有时间组：\n" + groupLines + "\n" +
+    "请把用户给出的每一个任务分配到现有时间组中，只能从上面给出的 groupId 里选。\n" +
+    "判断依据是这项任务主要调用大脑的哪种能力，而不是按科目、截止时间机械分类。若没有完全匹配的组，选核心能力最接近的一组。\n" +
+    "不要遗漏任务，不要新增任务，不要改变任务原意；尽量保持任务名称与用户输入一致。\n" +
+    "只输出 JSON，不要输出 Markdown 或额外解释。格式：{\"assignments\":[{\"task\":\"任务原文\",\"groupId\":\"组id\",\"reason\":\"一句话说明调用什么能力、为什么放这组\"}]}";
+  const userPrompt = "今天想做的事（每行一个）：\n" + tasks.map((t, i) => (i + 1) + ". " + t).join("\n");
+  const headers = { "Content-Type": "application/json" };
+  if(aiConfig.apiKey) headers["Authorization"] = "Bearer " + aiConfig.apiKey;
+  const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), 45000) : null;
+  try{
+    const res = await fetch(aiConfig.endpoint, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        model: aiConfig.model,
+        temperature: 0.2,
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: userPrompt }
+        ]
+      }),
+      signal: controller ? controller.signal : undefined
+    });
+    if(!res.ok){
+      let detail = "";
+      try{ detail = await res.text(); }catch(e){}
+      throw new Error("接口返回 " + res.status + (detail ? "：" + detail.slice(0, 180) : ""));
+    }
+    const data = await res.json();
+    const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+    if(!content) throw new Error("接口没有返回可用内容，请检查模型名称或接口地址");
+    return parseAIContent(content);
+  }catch(err){
+    if(err && err.name === "AbortError") throw new Error("接口等太久没有回应，请稍后再试");
+    throw err;
+  }finally{
+    if(timer) clearTimeout(timer);
+  }
+}
+function aiErrorText(err){
+  const msg = String(err && err.message || err || "");
+  if(/Failed to fetch|NetworkError|Load failed|fetch/i.test(msg)){
+    return "连不上接口，可能是地址不对、网络不通，或该接口不允许网页直接调用（跨域限制）。请检查设置，或换一个支持网页调用的接口地址。";
+  }
+  return msg || "这次没有成功，请再试一次";
+}
+function openAssistantPreview(results){
+  assistantState = { results };
+  if(!results.length){ toast("没有可分组的任务"); return; }
+  const groups = state.timeGroups;
+  const rows = results.map((r, i) => {
+    const options = groups.map(g =>
+      '<option value="' + esc(g.id) + '"' + (g.id === r.groupId ? " selected" : "") + '>' +
+      esc(g.name) + (g.ability ? ' · ' + esc(g.ability) : '') + '</option>'
+    ).join("");
+    return '<div class="ai-result-row">' +
+      '<input type="checkbox" class="ai-check" data-ai-check="' + i + '" checked aria-label="放入这个任务">' +
+      '<div class="ai-result-main"><div class="ai-result-task">' + esc(r.task) + '</div>' +
+      '<div class="ai-result-reason">' + esc(r.reason || "按能力放进最接近的时间组") + '</div></div>' +
+      '<select class="ai-group-select" data-ai-group="' + i + '" aria-label="调整时间组">' + options + '</select>' +
+    '</div>';
+  }).join("");
+  openModal(
+      '<h3>✨ 分好了，看看合不合适</h3>' +
+      '<div class="assign-summary">先按能力分了一版。你可以取消勾选、调整时间组，再决定要不要放进去。</div>' +
+      '<div class="ai-result-list">' + rows + '</div>' +
+      '<div class="modal-actions"><button type="button" class="m-btn cancel" onclick="openAssistantModal(assistantDraft)">返回修改</button>' +
+      '<button type="button" class="m-btn ok" onclick="applyAssistantResults()">放入时间组</button></div>'
+  );
+}
+function applyAssistantResults(){
+  if(!assistantState || !Array.isArray(assistantState.results)){ closeModal(); return; }
+  const rows = assistantState.results;
+  const checks = document.querySelectorAll("[data-ai-check]");
+  const selects = document.querySelectorAll("[data-ai-group]");
+  let added = 0, skipped = 0;
+  const firstGroupIds = [];
+  rows.forEach((r, i) => {
+    if(checks[i] && !checks[i].checked) return;
+    const chosen = selects[i] && getGroup(selects[i].value) ? selects[i].value : r.groupId;
+    const gid = getGroup(chosen) ? chosen : (state.timeGroups[0] ? state.timeGroups[0].id : null);
+    if(!gid) return;
+    const title = String(r.task || "").trim();
+    if(!title) return;
+    const duplicate = state.tasks.some(t => !t.archived && t.groupId === gid && t.title.trim().toLowerCase() === title.toLowerCase());
+    if(duplicate){ skipped++; return; }
+    state.tasks.push(defaultTask(uid(), gid, title));
+    added++;
+    if(firstGroupIds.indexOf(gid) < 0) firstGroupIds.push(gid);
+  });
+  if(added === 0){
+    toast(skipped ? "这些任务已经在对应时间组里了" : "还没有勾选要放入的任务");
+    return;
+  }
+  if(firstGroupIds[0]){
+    state.currentGroupId = firstGroupIds[0];
+    state.currentTaskId = null;
+  }
+  saveState();
+  assistantState = null;
+  closeModal();
+  renderHome();
+  toast("已放入 " + added + " 个任务" + (skipped ? "，另有 " + skipped + " 个重复已跳过" : "") + " ✨");
 }
 
 /* ================= 备份：导出 / 导入（兼容旧格式） ================= */
@@ -1482,6 +2134,7 @@ document.addEventListener("visibilitychange", () => { if(!document.hidden && tim
 
 /* ================= 启动 ================= */
 applyTheme(localStorage.getItem(LS_THEME) || "lily");
+ensureExploreGroup();
 if(!state.currentGroupId || !getGroup(state.currentGroupId)) state.currentGroupId = state.timeGroups[0] ? state.timeGroups[0].id : null;
 if(state.currentTaskId && !getTask(state.currentTaskId)) state.currentTaskId = null;
 saveState();
